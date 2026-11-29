@@ -1,5 +1,7 @@
 import { clampChaos, chaosLabel, parseStoredChaos } from "./lib/chaos.js";
-import { capWall, seedWall, shrinkToFit } from "./lib/wall.js";
+import { capWall, seedWall, shrinkToFit, toggleLike } from "./lib/wall.js";
+import { prefersReducedMotion } from "./lib/motion.js";
+import { createTokenGuard } from "./lib/mode.js";
 import {
   MODES,
   SURPRISES,
@@ -21,6 +23,8 @@ const ctx = canvas.getContext("2d");
 
 let chaos = 12;
 let toastTimer;
+var reduceMotion = prefersReducedMotion(window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null);
+var modeGuard = createTokenGuard();
 
 function showToast(msg) {
   toast.textContent = msg;
@@ -59,6 +63,7 @@ document.querySelectorAll("#danceModes .chip[data-mode]").forEach(function (btn)
     });
     btn.classList.add("active");
     var mode = btn.dataset.mode;
+    modeGuard.bump();
     setRobotMode(mode);
     var m = MODES[mode];
     bpmLabel.textContent = "BPM: " + m.bpm + " · " + m.label;
@@ -74,6 +79,7 @@ document.getElementById("boostBtn").addEventListener("click", function () {
 });
 
 function spawnConfetti(n) {
+  if (reduceMotion) return;
   var colors = ["#ff2d95", "#00f0ff", "#ffe600", "#b8ff3c", "#fff"];
   for (var i = 0; i < n; i++) {
     var el = document.createElement("i");
@@ -120,8 +126,10 @@ REACTIONS.forEach(function (r) {
     } catch (e) {}
     bumpChaos(3);
     if (r.id === "dance") {
+      var t = modeGuard.bump();
       setRobotMode("break");
       setTimeout(function () {
+        if (!modeGuard.isValid(t)) return;
         setRobotMode("dance");
         document.querySelectorAll("#danceModes .chip[data-mode]").forEach(function (b) {
           b.classList.toggle("active", b.dataset.mode === "dance");
@@ -336,19 +344,25 @@ function renderWall() {
         "linear-gradient(135deg, " + item.bg[0] + ", " + item.bg[1] + ")";
       art.innerHTML = item.emoji + '<div class="caption">' + item.caption + "</div>";
     }
+    var liked = Boolean(item.liked);
     var meta = document.createElement("div");
     meta.className = "wall-meta";
     meta.innerHTML =
       "<span>" +
       (item.seed ? "featured" : "yours") +
-      '</span><button type="button">♥ ' +
+      '</span><button type="button" class="' +
+      (liked ? "like-btn liked" : "like-btn") +
+      '" aria-pressed="' +
+      (liked ? "true" : "false") +
+      '" aria-label="Like this post">♥ ' +
       (item.likes || 0) +
       "</button>";
     meta.querySelector("button").addEventListener("click", function () {
-      item.likes = (item.likes || 0) + 1;
+      var next = toggleLike(wall[idx]);
+      wall[idx] = next;
       saveWall();
       renderWall();
-      bumpChaos(2);
+      if (next.liked) bumpChaos(2);
     });
     card.appendChild(art);
     card.appendChild(meta);

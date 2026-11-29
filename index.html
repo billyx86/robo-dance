@@ -105,6 +105,7 @@ input:focus,select:focus{border-color:var(--cyan)}
 .wall-art .caption{position:absolute;inset:auto 8px 8px;font-family:Impact,"Arial Black",sans-serif;font-size:.85rem;text-align:center;color:#fff;text-transform:uppercase;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;line-height:1.15}
 .wall-meta{padding:.65rem .75rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
 .wall-meta button{background:none;border:none;color:var(--hot);cursor:pointer;font-family:"Space Mono",monospace;font-size:.7rem}
+.wall-meta .like-btn.liked{color:#ff2d95}
 .chaos-bar{height:18px;background:#0c0c14;border:3px solid #000;border-radius:999px;overflow:hidden;margin-top:.5rem}
 .chaos-fill{height:100%;width:12%;background:linear-gradient(90deg,var(--lime),var(--acid),var(--hot));transition:width .35s}
 .chaos-label{font-family:"Space Mono",monospace;font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between}
@@ -116,7 +117,7 @@ input:focus,select:focus{border-color:var(--cyan)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 footer{margin-top:3.5rem;padding-top:1.5rem;border-top:2px dashed var(--border);text-align:center;color:var(--muted);font-size:.9rem}
 footer strong{color:var(--cyan)}
-@media(prefers-reduced-motion:reduce){.robot,.arm-l,.arm-r,.antenna-g,.eyes,.eye-glow,.ticker-track,.stage .live{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.robot,.arm-l,.arm-r,.antenna-g,.eyes,.eye-glow,.ticker-track,.stage .live,.confetti i{animation:none!important}.confetti i{display:none!important}}
 </style>
 </head>
 <body>
