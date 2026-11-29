@@ -6,6 +6,8 @@ Hilarious meme website with a high-quality dancing robot.
 - Live dance stage (groove / spin / break / vibe)
 - Meme forge — caption, download PNG, post to wall
 - Reaction buttons + chaos meter
+- Confetti and the dance stage both honour `prefers-reduced-motion`
+- Wall likes toggle on/off (with `aria-pressed`), so the count can't be spam-inflated
 - Local meme wall (stored in your browser)
 
 ## Live
@@ -29,6 +31,8 @@ Then open http://localhost:8000/
 - `lib/chaos.js` — chaos meter logic (pure, unit-tested)
 - `lib/wall.js` — meme-wall capping/seeding/quota-shrinking (pure, unit-tested)
 - `lib/meme.js` — meme data tables + text wrapping (pure, unit-tested)
+- `lib/motion.js` — reduced-motion helper used to suppress confetti (pure, unit-tested)
+- `lib/mode.js` — token guard so a temporary mode override never stomps a user's pick (pure, unit-tested)
 - `tests/` — vitest unit tests for the `lib/` modules
 
 ## Tests
