@@ -10,9 +10,6 @@ Hilarious meme website with a high-quality dancing robot.
 - Wall likes toggle on/off (with `aria-pressed`), so the count can't be spam-inflated
 - Local meme wall (stored in your browser)
 
-## Live
-https://billyx86.github.io/robo-dance/
-
 ## Run it locally
 The site is a plain static app (no build step). Any static server works:
 
@@ -42,4 +39,4 @@ npm test
 ```
 
 CI (`.github/workflows/test.yml`) runs the suite on every push and PR.
-`.github/workflows/pages.yml` deploys the site to GitHub Pages on `main`.
+The site consists of plain static files with no CI deploy workflow (GitHub Pages is not enabled on this repository).
