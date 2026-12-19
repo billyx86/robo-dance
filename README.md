@@ -30,7 +30,12 @@ Then open http://localhost:8000/
 - `lib/meme.js` — meme data tables + text wrapping (pure, unit-tested)
 - `lib/motion.js` — reduced-motion helper used to suppress confetti (pure, unit-tested)
 - `lib/mode.js` — token guard so a temporary mode override never stomps a user's pick (pure, unit-tested)
-- `tests/` — vitest unit tests for the `lib/` modules
+- `tests/` — vitest unit tests for the `lib/` modules and static markup checks (`tests/markup.test.js` covering `index.html` and `404.html`)
+
+## Markup & Social Preview Conventions
+- **Favicons:** `index.html` and `404.html` must use relative `./favicon.svg` paths (no leading `/`) so subpath hosting works.
+- **Social preview (`og:image` / `twitter:image`):** `index.html` points to the committed image via `raw.githubusercontent.com`.
+- **404 page:** `404.html` carries `<meta name="robots" content="noindex"/>` and a relative back-link.
 
 ## Tests
 ```sh

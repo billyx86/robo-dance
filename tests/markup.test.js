@@ -122,3 +122,9 @@ describe("Open Graph and Twitter preview image (#15)", () => {
     expect(height).toBe(630);
   });
 });
+
+describe("404.html metadata (#20)", () => {
+  it("sets robots noindex on 404.html", () => {
+    expect(getMetaContent(notFoundHtml, "name", "robots")).toBe("noindex");
+  });
+});
